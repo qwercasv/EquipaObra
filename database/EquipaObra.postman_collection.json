@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "EquipaObra",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5067/api"
+    },
+    {
+      "key": "alquilerId",
+      "value": "1"
+    },
+    {
+      "key": "fechaInicio",
+      "value": "2027-01-10"
+    }
+  ],
+  "item": [
+    {
+      "name": "Categorías",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Categorias"
+      }
+    },
+    {
+      "name": "Marcas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Marcas"
+      }
+    },
+    {
+      "name": "Equipos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Equipos"
+      }
+    },
+    {
+      "name": "Equipo por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Equipos/1"
+      }
+    },
+    {
+      "name": "Alquiler por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Alquileres/{{alquilerId}}"
+      }
+    },
+    {
+      "name": "Anular alquiler",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/Alquileres/{{alquilerId}}"
+      }
+    },
+    {
+      "name": "Devolver alquiler",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/Alquileres/{{alquilerId}}/devolucion"
+      }
+    },
+    {
+      "name": "Reporte categorías",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Reportes/categorias"
+      }
+    },
+    {
+      "name": "Reporte marcas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Reportes/marcas"
+      }
+    },
+    {
+      "name": "Indicadores",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Reportes/indicadores"
+      }
+    },
+    {
+      "name": "Registrar alquiler",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/Alquileres",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clienteRuc\": \"20123456789\",\n  \"razonSocial\": \"Constructora Demo\",\n  \"correo\": \"demo@example.com\",\n  \"telefono\": \"987654321\",\n  \"direccionObra\": \"Av. Ejemplo 123, Lima\",\n  \"fechaInicio\": \"{{fechaInicio}}\",\n  \"alquilerDetalles\": [\n    {\n      \"idEquipo\": 1,\n      \"cantidad\": 1,\n      \"dias\": 15\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Registro creado\", () => pm.response.to.have.status(201));",
+              "if(pm.response.code === 201) pm.collectionVariables.set(\"alquilerId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const date = new Date(); date.setDate(date.getDate() + 2); pm.collectionVariables.set('fechaInicio', date.toISOString().slice(0,10));"
+        ]
+      }
+    }
+  ]
+}

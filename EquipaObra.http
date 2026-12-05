@@ -1,0 +1,49 @@
+@baseUrl = https://localhost:7160
+@equipoId = 1
+@alquilerId = 1
+
+### Categorías
+GET {{baseUrl}}/api/Categorias
+
+### Marcas
+GET {{baseUrl}}/api/Marcas
+
+### Equipos activos
+GET {{baseUrl}}/api/Equipos
+
+### Filtrar equipos
+GET {{baseUrl}}/api/Equipos?idCategoria=1&idMarca=1
+
+### Detalle del equipo
+GET {{baseUrl}}/api/Equipos/{{equipoId}}
+
+### Indicadores
+GET {{baseUrl}}/api/Reportes/indicadores
+
+### Reporte por categorías
+GET {{baseUrl}}/api/Reportes/categorias
+
+### Reporte por marcas
+GET {{baseUrl}}/api/Reportes/marcas
+
+### Crear alquiler (usar equipo y fecha válidos)
+POST {{baseUrl}}/api/Alquileres
+Content-Type: application/json
+
+{
+  "clienteRuc": "20123456789",
+  "razonSocial": "Constructora Demo SAC",
+  "correo": "compras@demo.com",
+  "telefono": "999888777",
+  "direccionObra": "Av. Ejemplo 123, Lima",
+  "fechaInicio": "2026-11-14T12:00:00",
+  "alquilerDetalles": [
+    { "idEquipo": {{equipoId}}, "cantidad": 2, "dias": 15 }
+  ]
+}
+
+### Consultar alquiler
+GET {{baseUrl}}/api/Alquileres/{{alquilerId}}
+
+### Devolver alquiler (usar solo después de crear uno)
+PATCH {{baseUrl}}/api/Alquileres/{{alquilerId}}/devolucion
