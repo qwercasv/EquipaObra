@@ -48,3 +48,6 @@ En SSMS el alquiler figuró Activo y el equipo tenía 7 unidades disponibles. De
 ## Uso en la exposición
 
 Las capturas documentan una operación de demostración ya realizada. Para una nueva demostración en vivo se registra otro alquiler y se usa el número devuelto por la aplicación en las consultas SQL.
+
+### Filtro por categoría
+![Catálogo filtrado](capturas/10-catalogo-filtrado.png)
