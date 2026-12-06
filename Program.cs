@@ -41,12 +41,16 @@ app.UseExceptionHandler();
 app.UseHttpsRedirection();
 app.UseCors("ReactFront");
 app.UseAuthorization();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Habilitado"))
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
 app.MapControllers();
+app.Map("/api/{**path}", () => Results.NotFound());
+app.MapFallbackToFile("index.html");
 app.Run();

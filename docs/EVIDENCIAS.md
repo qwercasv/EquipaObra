@@ -57,3 +57,9 @@ Las capturas documentan una operación de demostración ya realizada. Para una n
 
 ### Consulta del alquiler desde Swagger
 ![Consulta Swagger](capturas/12-swagger-consulta.png)
+
+### Publicación en Azure
+![Catálogo público](capturas/13-azure-catalogo.png)
+![Alquiler registrado en Azure](capturas/14-azure-alquiler.png)
+![Anulación en Azure](capturas/15-azure-anulacion.png)
+![Swagger público](capturas/16-azure-swagger.png)

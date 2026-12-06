@@ -1,0 +1,12 @@
+Pruebas sobre Azure: 2026-12-06T00:10:51.072934
+/ 200
+/catalogo 200
+/swagger/v1/swagger.json 200
+/api/Categorias 200
+/api/Marcas 200
+/api/Reportes/categorias 200
+/api/Reportes/marcas 200
+/api/Reportes/indicadores 200
+Alquiler 4: 201, total1455, stock 9->7->9, anulación204, repetición400
+Alquiler 5: devolución204 y stock restaurado
+RUC inválido400, rutaAPI inexistente404

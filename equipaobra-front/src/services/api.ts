@@ -1,6 +1,6 @@
 import type { Categoria, Equipo, Marca, Alquiler } from '../types'
 
-const API_URL = (import.meta.env.VITE_API_URL || 'https://localhost:7160/api').replace(/\/$/, '')
+const API_URL = (import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://localhost:5067/api')).replace(/\/$/, '')
 
 export class ApiError extends Error {
   errors: Record<string, string[]>

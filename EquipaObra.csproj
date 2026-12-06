@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Remove="equipaobra-front/node_modules/**;equipaobra-front/dist/**" />
-    <None Remove="equipaobra-front/node_modules/**;equipaobra-front/dist/**" />
+    <Content Remove="equipaobra-front/**;maqueta/**;docs/**;database/**" />
+    <None Remove="equipaobra-front/**;maqueta/**;docs/**;database/**" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.33">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

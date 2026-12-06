@@ -58,7 +58,7 @@ La API calcula las tarifas, el descuento del 10 % desde 15 días por línea y la
 
 Cada persona debe explicar el trabajo que realmente realizó. Pueden organizar el recorrido entre interfaz, API, base de datos y demostración. Cada integrante registra sus propios commits en GitHub.
 
-Los datos iniciales son ficticios. El despliegue público queda pendiente de elegir una cuenta y destino de publicación.
+Los datos iniciales son ficticios. La aplicación final se publica en Azure con los recursos descritos en docs/AZURE.md.
 
 ## Verificación realizada
 
@@ -84,3 +84,5 @@ Repositorio del equipo en https://github.com/thanos0015/EquipaObra.
 El código se preparó con asistencia de Codex. Los integrantes deben estudiar, realizar sus aportes personales y registrar sus propios commits.
 
 - [Demostración de Swagger](docs/SWAGGER.md)
+
+- [Publicación y enlaces de Azure](docs/AZURE.md)
