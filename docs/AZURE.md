@@ -49,6 +49,12 @@ El script compila React con VITE_API_URL=/api, publica la API y copia la página
 
 ## Para la sustentación
 
+### Reintentos de conexión
+
+Se identificó en los registros el error temporal SQL 40613 durante la reactivación de la base. EF Core utiliza EnableRetryOnFailure con seis reintentos y un máximo de 15 segundos entre intentos. Las transacciones de registro y cierre se ejecutan dentro de CreateExecutionStrategy().ExecuteAsync. Si se pierde la confirmación del COMMIT, se consulta el ID o el estado ya guardado antes de repetir la operación. Esto reduce los fallos temporales; no garantiza disponibilidad ante una interrupción prolongada.
+
+Referencia: [resiliencia de conexiones de EF Core](https://learn.microsoft.com/en-us/ef/core/miscellaneous/connection-resiliency).
+
 La página pública permite exponer desde otra computadora. LocalDB conserva la versión local como alternativa. Los planes gratuitos pueden tener arranque en frío después de estar inactivos. Conviene abrir la página y el catálogo antes del turno de exposición.
 
 El banco técnico y el guion se encuentran en la carpeta docs.

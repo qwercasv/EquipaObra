@@ -19,7 +19,20 @@ public class AlquilerService : IAlquilerService
         return alquiler ?? throw new RecursoNoEncontradoException($"No existe el alquiler con id {id}.");
     }
 
-    public async Task<AlquilerDto> CrearAsync(AlquilerGuardarDto dto)
+    public Task<AlquilerDto> CrearAsync(AlquilerGuardarDto dto)
+    {
+        int? idGuardado = null;
+        return _context.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
+        {
+            // Si se perdió la confirmación del COMMIT, no insertar otra operación.
+            if (idGuardado is int id && await _context.Alquileres.AsNoTracking().AnyAsync(a => a.Id == id))
+                return await ObtenerAsync(id);
+            _context.ChangeTracker.Clear();
+            return await CrearEnTransaccionAsync(dto, id => idGuardado = id);
+        });
+    }
+
+    private async Task<AlquilerDto> CrearEnTransaccionAsync(AlquilerGuardarDto dto, Action<int> registrarId)
     {
         if (dto.FechaInicio.Date < DateTime.Today.AddDays(1))
             throw new ReglaNegocioException("La fecha de inicio debe ser a partir del día siguiente.");
@@ -90,6 +103,7 @@ public class AlquilerService : IAlquilerService
 
             _context.Alquileres.Add(alquiler);
             await _context.SaveChangesAsync();
+            registrarId(alquiler.Id);
             var respuesta = await ObtenerAsync(alquiler.Id);
             await transaccion.CommitAsync();
             return respuesta;
@@ -105,7 +119,20 @@ public class AlquilerService : IAlquilerService
 
     public Task AnularAsync(int id) => CerrarAsync(id, "Anulado");
 
-    private async Task CerrarAsync(int id, string estado)
+    private Task CerrarAsync(int id, string estado)
+    {
+        var commitIntentado = false;
+        return _context.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
+        {
+            // Una respuesta perdida después del COMMIT no debe reponer otra vez.
+            if (commitIntentado && await _context.Alquileres.AsNoTracking()
+                    .AnyAsync(a => a.Id == id && a.Estado == estado))
+                return;
+            await CerrarEnTransaccionAsync(id, estado, () => commitIntentado = true);
+        });
+    }
+
+    private async Task CerrarEnTransaccionAsync(int id, string estado, Action antesDeCommit)
     {
         await using var transaccion = await _context.Database.BeginTransactionAsync();
         try
@@ -138,6 +165,7 @@ public class AlquilerService : IAlquilerService
                         .SetProperty(e => e.UnidadesDisponibles, e => e.UnidadesDisponibles + detalle.Cantidad));
             }
 
+            antesDeCommit();
             await transaccion.CommitAsync();
         }
         catch
