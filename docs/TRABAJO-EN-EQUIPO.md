@@ -33,7 +33,13 @@ Cada integrante adapta la rama y añade únicamente los archivos correspondiente
 
 ## Acceso
 
-El repositorio se creó privado. El propietario puede invitar a sus compañeros desde Settings → Collaborators usando sus usuarios exactos. Para mostrarlo al profesor se necesita darle acceso o acordar la visibilidad del repositorio.
+El repositorio es público y el profesor puede consultarlo sin iniciar sesión. El propietario puede invitar a sus compañeros desde Settings → Collaborators usando sus usuarios exactos para darles permiso de escritura.
+
+## Historial con ramas y fusiones
+
+Las correcciones preparadas con asistencia de Codex se integran desde ramas de trabajo usando merges sin fast-forward. Las ramas fix/azure-reconexion-sql y docs/guia-estudio-equipo contienen cambios reales. Git Graph puede mostrar sus líneas y puntos de fusión. No se han creado commits ficticios de los cuatro integrantes ni reescrito el historial para simular aportes.
+
+Cada integrante puede seguir el mismo flujo con su cambio: actualizar su rama desde main, realizar el trabajo, comprobarlo, hacer commit y abrir una pull request. Al integrarla, elegir Create a merge commit si se quiere conservar esa bifurcación en el gráfico. No se necesitan docenas de ramas para cumplir el trabajo en equipo.
 
 ## Preparación individual
 
