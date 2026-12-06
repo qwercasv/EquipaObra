@@ -86,3 +86,9 @@ El código se preparó con asistencia de Codex. Los integrantes deben estudiar, 
 - [Demostración de Swagger](docs/SWAGGER.md)
 
 - [Publicación y enlaces de Azure](docs/AZURE.md)
+
+- [PDF completo para estudiar entre los cuatro](docs/estudio/EquipaObra-Guia-de-estudio-4-integrantes.pdf)
+- [PDF de Eduardo](docs/estudio/EquipaObra-Eduardo-Base-de-datos.pdf)
+- [PDF de Cristhian](docs/estudio/EquipaObra-Cristhian-API-y-validaciones.pdf)
+- [PDF de Carlos](docs/estudio/EquipaObra-Carlos-React-y-cotizacion.pdf)
+- [PDF de Juan](docs/estudio/EquipaObra-Juan-Integracion-y-demostracion.pdf)
