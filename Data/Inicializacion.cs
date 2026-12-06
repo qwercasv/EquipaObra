@@ -18,6 +18,11 @@ public static class Inicializacion
             Console.WriteLine("La base ya contiene equipos. Se conserva su información.");
             return;
         }
+        await db.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
+        {
+        db.ChangeTracker.Clear();
+        // Una confirmación de COMMIT perdida no debe duplicar el catálogo.
+        if (await db.Equipos.AnyAsync()) return;
         await using var transaction = await db.Database.BeginTransactionAsync();
         if (!await db.CategoriaEquipos.AnyAsync())
             db.CategoriaEquipos.AddRange(new[] { "Andamios", "Mezcladoras", "Compactadoras", "Generadores", "Herramientas" }
@@ -47,6 +52,7 @@ public static class Inicializacion
             });
         await db.SaveChangesAsync();
         await transaction.CommitAsync();
+        });
         var alquileres = servicios.GetRequiredService<IAlquilerService>();
         foreach (var equipo in await db.Equipos.AsNoTracking().OrderBy(e => e.Id).Take(3).ToListAsync())
             await alquileres.CrearAsync(new AlquilerGuardarDto {
