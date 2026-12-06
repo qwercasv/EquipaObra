@@ -6,7 +6,8 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<EquipaObraDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("EquipaObraDB")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("EquipaObraDB"), sql =>
+        sql.EnableRetryOnFailure(6, TimeSpan.FromSeconds(15), null)));
 
 builder.Services.AddScoped<IEquipoService, EquipoService>();
 builder.Services.AddScoped<IAlquilerService, AlquilerService>();
