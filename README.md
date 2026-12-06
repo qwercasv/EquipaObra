@@ -37,7 +37,7 @@ npm run dev
 
 Abre http://localhost:5173. La URL de la API se configura en equipaobra-front/.env.
 
-Para compilar usa dotnet build en la raíz y npm run build en el cliente.
+Para verificar usa dotnet build en la raíz y npm run lint y npm run build en el cliente. ESLint revisa TypeScript, las reglas de los hooks y sus dependencias; el comando rechaza también las advertencias.
 
 ## Recorrido de sustentación
 
