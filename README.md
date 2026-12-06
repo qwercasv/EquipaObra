@@ -82,3 +82,5 @@ Los reportes conservan el conteo histórico de alquileres registrados. Sus impor
 Repositorio del equipo en https://github.com/thanos0015/EquipaObra.
 
 El código se preparó con asistencia de Codex. Los integrantes deben estudiar, realizar sus aportes personales y registrar sus propios commits.
+
+- [Demostración de Swagger](docs/SWAGGER.md)

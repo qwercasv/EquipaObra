@@ -1,4 +1,4 @@
-@baseUrl = https://localhost:7160
+@baseUrl = http://localhost:5067
 @equipoId = 1
 @alquilerId = 1
 
@@ -36,7 +36,7 @@ Content-Type: application/json
   "correo": "compras@demo.com",
   "telefono": "999888777",
   "direccionObra": "Av. Ejemplo 123, Lima",
-  "fechaInicio": "2026-11-14T12:00:00",
+  "fechaInicio": "2026-12-11T12:00:00",
   "alquilerDetalles": [
     { "idEquipo": {{equipoId}}, "cantidad": 2, "dias": 15 }
   ]
@@ -47,3 +47,6 @@ GET {{baseUrl}}/api/Alquileres/{{alquilerId}}
 
 ### Devolver alquiler (usar solo después de crear uno)
 PATCH {{baseUrl}}/api/Alquileres/{{alquilerId}}/devolucion
+
+### Anular alquiler (usar el ID devuelto por POST)
+DELETE {{baseUrl}}/api/Alquileres/{{alquilerId}}

@@ -51,3 +51,9 @@ Las capturas documentan una operación de demostración ya realizada. Para una n
 
 ### Filtro por categoría
 ![Catálogo filtrado](capturas/10-catalogo-filtrado.png)
+
+### Swagger con las operaciones de la API
+![Swagger](capturas/11-swagger.png)
+
+### Consulta del alquiler desde Swagger
+![Consulta Swagger](capturas/12-swagger-consulta.png)
