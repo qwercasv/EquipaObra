@@ -1,6 +1,6 @@
 # EquipaObra
 
-Sistema de alquiler de equipos para construcción con React 19, TypeScript, .NET 8 y SQL Server.
+Sistema de alquiler de equipos para construcción con React 19, TypeScript, .NET 8 y SQL Server para nuestra evaluación de IDAT.
 
 ## Preparación
 
